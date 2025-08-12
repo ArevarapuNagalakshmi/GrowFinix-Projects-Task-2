@@ -1,17 +1,24 @@
-package org.example;
+package com.ContactBooking;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
+import com.ContactBooking.Controller.ContactController;
+import javafx.application.Application;
+import javafx.stage.Stage;
+import com.ContactBooking.View.ContactView;
+
+public class Main extends Application {
+
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        launch(args); // This starts the JavaFX application lifecycle
+    }
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+    @Override
+    public void start(Stage stage) {
+        ContactController controller = new ContactController();
+        ContactView view = new ContactView(controller);
+
+        // The ContactView class should be responsible for setting up the scene
+        view.start(stage);
+
+        stage.show(); // Very important to display the window
     }
 }
